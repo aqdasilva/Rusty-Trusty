@@ -1,4 +1,13 @@
 DAILY NOTES
+Starting this series the Monday after Christmas 26'
+Rules:
+1 hour of learning a day if i have to skip a day will make it another day.
+Reading documentation, youtube videos, AI to be my senior SWE guidance
+
+OBJ:
+learn more for embedded systems and cybersecurity.
+create my own projects.
+
 12/10/26:
 Just installing RUST in on my mac for now.
 I learned cargo is a package manager installed inside of RUST.
@@ -10,11 +19,11 @@ echo "# NOTES">NOTES.txt
 or to append a new line to the existing file
 echo "##~NOTES~##">>NOTES.txt
 
-Starting this series the Monday after Christmas 26'
-Rules:
-1 hour of learning a day if i have to skip a day will make it another day.
-Reading documentation, youtube videos, AI to be my senior SWE guidance
 
-OBJ:
-learn more for embedded systems and cybersecurity.
-create my own projects.
+git commands:
+
+undoes last commit
+rm -rf .git
+
+stop the "master" warning on future repos
+git config --global init.defaultBranch main
