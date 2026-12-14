@@ -1,0 +1,56 @@
+fn main() {
+    println!("Hello, world!");
+}
+
+defines a function named `main` that serves as the entry point of a Rust program. 
+Inside the function, it calls the `println!` macro to print the string "Hello, world!" to the console.
+It is always the first code that runs in every executable Rust program.
+
+Before running a Rust program, you must compile it using the Rust compiler by entering the rustc command and 
+passing it the name of your source file, like this:
+$ rustc main.rs
+
+cargo --version
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Creating a project with cargo:
+cargo new hello_cargo
+cd hello_cargo
+The first command creates a new directory and project called hello_cargo. 
+We’ve named our project hello_cargo, and Cargo creates its files in a directory of the same name.
+
+Building and Running a Cargo Project
+Now let’s look at what’s different when we build and run the “Hello, world!” program with Cargo! From your hello_cargo directory, 
+build your project by entering the following command:
+
+$ cargo build
+
+This command creates an executable file in target/debug/hello_cargo (or target\debug\hello_cargo.exe on Windows) rather 
+than in your current directory. Because the default build is a debug build, Cargo puts the binary in a directory named debug. 
+You can run the executable with this command:
+
+$ ./target/debug/hello_cargo # or .\target\debug\hello_cargo.exe on Windows
+Hello, world!
+
+ hello_cargo % cargo run
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running `target/debug/hello_cargo`
+Hello, world!
+hello_cargo % 
+
+Cargo also provides a command called cargo check. 
+This command quickly checks your code to make sure it compiles but doesn’t produce an executable:
+
+$ cargo check
+   Checking hello_cargo v0.1.0 (file:///projects/hello_cargo)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.32 secs
+
+Building for Release
+When your project is finally ready for release, you can use cargo build --release to compile it with optimizations. 
+This command will create an executable in target/release instead of target/debug. 
+The optimizations make your Rust code run faster, but turning them on lengthens the time it takes for your program to compile.
+ This is why there are two different profiles: one for development, when you want to rebuild quickly and often, and 
+ another for building the final program you’ll give to a user that won’t be rebuilt repeatedly and that will run as fast as possible. 
+ If you’re benchmarking your code’s running time, be sure to run cargo build --release and benchmark with the executable in target/release.
+
+chapers 1.1-1.3
