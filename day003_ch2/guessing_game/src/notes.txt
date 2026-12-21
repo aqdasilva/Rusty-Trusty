@@ -1,3 +1,43 @@
 $ cargo new guessing_game
 $ cd guessing_game
 
+changed the rand in .toml file to 0.10.1
+did a cargo build afterwards
+
+have to add dependencies to .toml file also manually or failure
+
+--- what i added today (guessing_game/src/main.rs) ---
+
+Cargo.toml
+- added rand = "0.9" under [dependencies]
+- note: the 0.10.1 actually went on the package version line, not on rand
+
+new imports
+- use std::cmp::Ordering;  -> enum with Less, Greater, Equal. used to compare two values
+- use rand::prelude::*;    -> brings in the rand stuff so we can make random numbers
+
+secret number
+- let secret_number = rand::rng().random_range(1..=100);
+- 1..=100 means 1 to 100, including 100
+- printing the secret number is just for testing, remove it later
+
+loop
+- loop { ... } runs forever until break
+- put the input/guess code inside the loop so the user can keep guessing
+
+shadowing + parsing
+- let guess: u32 = match guess.trim().parse() { Ok(num) => num, Err(_) => continue, };
+- shadowing = reuse the name guess but change it from String to a number
+- u32 = unsigned 32 bit number, no negatives
+- trim() removes whitespace and the newline from pressing enter
+- parse() turns the string into a number
+- Ok(num) => num   -> parse worked, keep the number
+- Err(_) => continue -> parse failed (typed letters etc), skip and go back to start of loop
+- _ is a catchall, means we dont care what the error is
+
+comparing with match
+- match guess.cmp(&secret_number) { ... }
+- cmp compares two values and gives back an Ordering
+- Ordering::Less    -> "Too small!"
+- Ordering::Greater -> "Too big!"
+- Ordering::Equal   -> "you win!" then break to exit the loop and end the program
